@@ -1,0 +1,88 @@
+spring:
+  application:
+    name: poca-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:poca}
+    username: ${DB_USER:poca}
+    password: ${DB_PASSWORD:change-me-local-only}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 26MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+poca:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  security:
+    jwt-secret: ${JWT_SECRET:replace-with-long-random-string-min-32-chars-for-local-dev}
+    jwt-expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  auth:
+    password-reset-expiration-ms: ${PASSWORD_RESET_EXPIRATION_MS:3600000}
+    frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:5173}
+    expose-reset-url-in-response: false
+  documents:
+    storage:
+      type: ${DOCUMENT_STORAGE_TYPE:local}
+      local:
+        base-path: ${DOCUMENT_STORAGE_PATH:./data/documents}
+    max-file-size-bytes: ${DOCUMENT_MAX_FILE_SIZE:26214400}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+poca:
+  auth:
+    expose-reset-url-in-response: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when_authorized
+
+poca:
+  auth:
+    expose-reset-url-in-response: false

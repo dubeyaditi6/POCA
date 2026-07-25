@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-poca-50 text-slate-900 antialiased;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full rounded-xl border border-poca-200/80 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-poca-400 focus:outline-none focus:ring-4 focus:ring-poca-400/20 disabled:bg-poca-50/60 disabled:text-slate-500;
+  }
+
+  .form-label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+
+  .form-input {
+    @apply input-field;
+  }
+
+  .form-error {
+    @apply mt-1 text-sm text-red-700;
+  }
+
+  .btn-primary {
+    @apply inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-poca-600 to-poca-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-poca-700 hover:to-poca-600 focus:outline-none focus:ring-4 focus:ring-poca-400/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-poca-200/90 bg-white/80 px-3.5 py-2 text-sm font-medium text-poca-900 shadow-sm transition hover:border-poca-300 hover:bg-poca-50 focus:outline-none focus:ring-4 focus:ring-poca-200/60 disabled:opacity-60;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-poca-200/80 bg-gradient-to-br from-white via-poca-50/80 to-poca-100/50 shadow-card backdrop-blur-sm;
+  }
+
+  .surface-card-highlight {
+    @apply surface-card border-poca-300/60 from-poca-50 via-white to-poca-100/70;
+  }
+
+  .surface-item {
+    @apply rounded-xl border border-poca-200/70 bg-white/70 px-4 py-3 shadow-sm;
+  }
+
+  .surface-pill {
+    @apply rounded-full bg-poca-100 px-2.5 py-1 text-xs font-medium text-poca-800;
+  }
+
+  .surface-empty {
+    @apply rounded-xl border border-dashed border-poca-200/90 bg-poca-50/50 px-4 py-5 text-center;
+  }
+
+  .mesh-bg {
+    background-color: #eff6ff;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(96, 165, 250, 0.2) 0, transparent 52%),
+      radial-gradient(at 100% 0%, rgba(147, 197, 253, 0.16) 0, transparent 48%),
+      radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.1) 0, transparent 42%),
+      linear-gradient(180deg, rgba(239, 246, 255, 1) 0%, rgba(240, 249, 255, 0.95) 100%);
+  }
+
+  .auth-scene {
+    @apply relative min-h-screen overflow-hidden;
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 35%, #f0f9ff 70%, #e0f2fe 100%);
+    background-size: 200% 200%;
+    animation: auth-gradient 12s ease-in-out infinite;
+  }
+
+  .auth-orb {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
+  }
+
+  .journey-document {
+    @apply surface-card mx-auto max-w-3xl p-6 sm:p-10;
+  }
+
+  .journey-document-header {
+    @apply border-b border-poca-200/80 pb-6;
+  }
+
+  .journey-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-poca-700;
+  }
+
+  .journey-document-header h1 {
+    @apply mt-2 text-2xl font-semibold text-slate-900;
+  }
+
+  .journey-generated {
+    @apply mt-2 text-sm text-slate-600;
+  }
+
+  .journey-disclaimer {
+    @apply mt-4 rounded-xl border border-poca-200 bg-poca-50/80 px-4 py-3 text-sm leading-relaxed text-slate-700;
+  }
+
+  .journey-section {
+    @apply border-b border-poca-100 py-6 last:border-b-0;
+  }
+
+  .journey-section h2 {
+    @apply text-base font-semibold text-slate-900;
+  }
+
+  .journey-dl {
+    @apply mt-4 grid gap-4 sm:grid-cols-2;
+  }
+
+  .journey-dl dt {
+    @apply text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+
+  .journey-dl dd {
+    @apply mt-1 text-sm text-slate-800;
+  }
+
+  .journey-list {
+    @apply mt-4 space-y-4;
+  }
+
+  .journey-item-title {
+    @apply text-sm font-medium text-slate-900;
+  }
+
+  .journey-item-body {
+    @apply mt-1 text-sm leading-relaxed text-slate-700;
+  }
+
+  .journey-empty {
+    @apply mt-4 text-sm text-slate-600;
+  }
+
+  .journey-footer {
+    @apply mt-8 border-t border-poca-200/80 pt-6 text-xs leading-relaxed text-slate-600;
+  }
+}
+
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  header,
+  .journey-page-controls,
+  nav,
+  .btn-primary,
+  .btn-secondary {
+    display: none !important;
+  }
+
+  .mesh-bg {
+    background: white !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .journey-document {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .journey-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@keyframes auth-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
